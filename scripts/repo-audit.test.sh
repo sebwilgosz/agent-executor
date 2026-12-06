@@ -69,7 +69,7 @@ mkrepo() {
   [ -z "${2:-}" ] || git -C "$d" remote add origin "$2"
   printf '{"scripts":{"lint":"eslint .","test":"jest"}}\n' > "$d/package.json"
   printf '%s' "$TESTWF" > "$d/.github/workflows/test.yml"
-  printf '{"enabledPlugins":{"executor@engineer-of-wealth":true}}\n' > "$d/.claude/settings.json"
+  printf '{"enabledPlugins":{"executor@sebwilgosz":true}}\n' > "$d/.claude/settings.json"
   git -C "$d" add -A
   git -C "$d" commit -q -m init
   bash "$HOOKS" install "$d" >/dev/null 2>&1
