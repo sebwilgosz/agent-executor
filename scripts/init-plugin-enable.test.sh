@@ -115,10 +115,14 @@ run "$W" --apply >/dev/null
 [ "$bad_before" = "$(cat "$(settings "$W")")" ] && ok "apply: invalid JSON is not clobbered" \
   || bad "apply: invalid JSON is not clobbered" "the broken file was overwritten"
 
-# 9. The old marketplace name still counts as enabled (rename transition).
+# 9. A legacy-only file is not enabled under the new name: apply adds the new key and keeps the old one.
 W=$(new_repo); mkdir -p "$W/.claude"
 printf '{"enabledPlugins":{"executor@engineer-of-wealth":true}}\n' > "$(settings "$W")"
-check "detect: legacy key counts as enabled" "STATE: enabled" "$(run "$W")"
+check "detect: legacy-only key → missing-key" "STATE: missing-key" "$(run "$W")"
+run "$W" --apply >/dev/null
+jq -e --arg k "$KEY" '.enabledPlugins[$k]==true and .enabledPlugins["executor@engineer-of-wealth"]==true' "$(settings "$W")" >/dev/null 2>&1 \
+  && ok "apply: legacy-only gets the new key beside the old" \
+  || bad "apply: legacy-only gets the new key beside the old" "$(cat "$(settings "$W")")"
 
 echo
 printf 'init-plugin-enable.sh: %d passed, %d failed\n' "$PASS" "$FAIL"

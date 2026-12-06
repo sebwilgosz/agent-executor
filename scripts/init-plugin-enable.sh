@@ -8,7 +8,8 @@
 # It reads the ON-DISK .claude/settings.json (what Claude Code actually loads,
 # not git HEAD) and either reports its state or, with --apply, merges
 # "executor@sebwilgosz": true into the top-level enabledPlugins object
-# without clobbering any other plugin or setting. It never commits — the skill
+# without clobbering any other plugin or setting (an old "executor@engineer-of-wealth"
+# key is kept beside it, for teammates not yet moved over; only the new key counts). It never commits — the skill
 # tells the user and asks. EOW_HOME overrides ~/.engineer-of-wealth.
 #
 # Output is tagged lines the init skill reads; the exit code is always 0 (a
@@ -24,7 +25,6 @@
 set -u
 
 KEY="executor@sebwilgosz"
-LEGACY_KEY="executor@engineer-of-wealth"   # the old marketplace name still counts as enabled
 APPLY=0
 [ "${1:-}" = "--apply" ] && APPLY=1
 
@@ -48,9 +48,9 @@ has_jq() { command -v jq >/dev/null 2>&1; }
 key_enabled() {
   [ -f "$SETTINGS" ] || return 1
   if has_jq; then
-    jq -e --arg k "$KEY" --arg l "$LEGACY_KEY" '.enabledPlugins[$k]==true or .enabledPlugins[$l]==true' "$SETTINGS" >/dev/null 2>&1
+    jq -e --arg k "$KEY" '.enabledPlugins[$k]==true' "$SETTINGS" >/dev/null 2>&1
   else
-    grep -Eq "\"($KEY|$LEGACY_KEY)\"[[:space:]]*:[[:space:]]*true" "$SETTINGS"
+    grep -q "\"$KEY\"[[:space:]]*:[[:space:]]*true" "$SETTINGS"
   fi
 }
 

@@ -6,7 +6,7 @@ The plugin marketplace is renamed from `engineer-of-wealth` to `sebwilgosz`, so 
 
 - README install lines, the `references/init.md` enable example and `/executor:self-audit`'s reinstall hint use `executor@sebwilgosz`.
 - `references/shared-setup.md` finds installed plugins under `@sebwilgosz` or `@engineer-of-wealth`.
-- `scripts/init-plugin-enable.sh` writes `"executor@sebwilgosz": true`, and treats an existing `executor@engineer-of-wealth` enable as already enabled.
+- `scripts/init-plugin-enable.sh` writes `"executor@sebwilgosz": true` beside any existing `executor@engineer-of-wealth` key, which is kept for teammates not yet moved over.
 - Version bumped to 0.15.1 (plugin manifest, README badge, the skills' version check).
 
 ## 0.15.0 — 2026-11-24
