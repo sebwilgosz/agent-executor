@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.15.1 — 2026-12-06
+
+The plugin marketplace is renamed from `engineer-of-wealth` to `sebwilgosz`, so installs read `executor@sebwilgosz`. Existing `@engineer-of-wealth` installs keep working during the transition.
+
+- README install lines, the `references/init.md` enable example and `/executor:self-audit`'s reinstall hint use `executor@sebwilgosz`.
+- `references/shared-setup.md` finds installed plugins under `@sebwilgosz` or `@engineer-of-wealth`.
+- `scripts/init-plugin-enable.sh` writes `"executor@sebwilgosz": true`, and treats an existing `executor@engineer-of-wealth` enable as already enabled.
+- Version bumped to 0.15.1 (plugin manifest, README badge, the skills' version check).
+
 ## 0.15.0 — 2026-11-24
 
 Builds branch from a repo's local default branch and fast-forward it; when the main checkout itself has drifted (a stale branch, local commits ahead of what the last fetch saw, uncommitted work), every build started from the wrong base or failed the fast-forward with no explanation.

@@ -1,7 +1,7 @@
 <!-- shared-setup v1 — identical in every Engineer of Wealth plugin. Change it in all of them at once. -->
 # Shared setup: what every Engineer of Wealth plugin knows about you
 
-Every plugin from the `engineer-of-wealth` marketplace needs the same few facts: who you are, what you sell, who you write for, and whether your notes are plain Markdown or Obsidian. They live once, in `~/.engineer-of-wealth/`, so the second plugin you install asks only its own questions.
+Every plugin from the `sebwilgosz` marketplace (formerly `engineer-of-wealth`) needs the same few facts: who you are, what you sell, who you write for, and whether your notes are plain Markdown or Obsidian. They live once, in `~/.engineer-of-wealth/`, so the second plugin you install asks only its own questions.
 
 ## The folder
 
@@ -47,7 +47,7 @@ So one central setup can loop over every installed plugin without knowing any of
 
 `/<plugin>:init` and `/<plugin>:self-audit` are thin user-only wrappers around these files. A central setup:
 
-1. Lists the installed plugins (`claude plugin list --json`, those `@engineer-of-wealth`) and their install paths.
+1. Lists the installed plugins (`claude plugin list --json`, those `@sebwilgosz`, or `@engineer-of-wealth` until the rename settles) and their install paths.
 2. Runs S1–S3 once, from the copy with the highest version.
 3. Runs every plugin's `init.md` up to its approval, collecting the files each will write.
 4. Runs S4 once, for all files of all plugins. On YES, writes them, then finishes each plugin's `init.md`.

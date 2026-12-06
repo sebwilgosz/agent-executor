@@ -15,7 +15,7 @@ set -u
 
 SELF_DIR=$(cd -P "$(dirname "$0")" && pwd)
 SCRIPT="$SELF_DIR/init-plugin-enable.sh"
-KEY="executor@engineer-of-wealth"
+KEY="executor@sebwilgosz"
 
 PASS=0; FAIL=0
 ok()  { PASS=$((PASS+1)); printf '  ok   %s\n' "$1"; }
@@ -114,6 +114,11 @@ check "detect: invalid JSON is flagged" "STATE: invalid-json" "$(run "$W")"
 run "$W" --apply >/dev/null
 [ "$bad_before" = "$(cat "$(settings "$W")")" ] && ok "apply: invalid JSON is not clobbered" \
   || bad "apply: invalid JSON is not clobbered" "the broken file was overwritten"
+
+# 9. The old marketplace name still counts as enabled (rename transition).
+W=$(new_repo); mkdir -p "$W/.claude"
+printf '{"enabledPlugins":{"executor@engineer-of-wealth":true}}\n' > "$(settings "$W")"
+check "detect: legacy key counts as enabled" "STATE: enabled" "$(run "$W")"
 
 echo
 printf 'init-plugin-enable.sh: %d passed, %d failed\n' "$PASS" "$FAIL"
