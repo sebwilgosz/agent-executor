@@ -19,7 +19,8 @@
 # stands, so an agent sees them with no model turn deciding to run anything.
 #
 # Log: git-hooks.log in ~/.engineer-of-wealth/executor (EXECUTOR_HEAVY_DIR overrides
-# it): time, step, folder, seconds, outcome. Never a check's output.
+# it) holds failures only, one per line: time, step, folder, seconds, outcome. A pass,
+# a clone and a fresh repo with nothing to clone write nothing. Never a check's output.
 #
 # Always fails open: every path exits 0, so a hook can't stop git.
 set -u
@@ -31,7 +32,8 @@ STATE="${EXECUTOR_HEAVY_DIR:-${HOME:-}/.engineer-of-wealth/executor}"
 LIMIT="${EXECUTOR_CHECK_SECONDS:-60}"
 NULL_REF=0000000000000000000000000000000000000000
 
-log() { # <step> <folder> <seconds> <outcome>
+log() { # <step> <folder> <seconds> <outcome>; failures only
+  case "$4" in cloned | passed) return 0 ;; esac
   { mkdir -p "$STATE" && printf '%s  %s  %s  %ss  %s\n' "$(date '+%F %T')" "$1" "${2//[[:cntrl:]]/ }" "$3" "$4" >> "$STATE/git-hooks.log"; } 2>/dev/null
 }
 
@@ -107,7 +109,7 @@ post_checkout() {
   while IFS= read -r pkg; do
     clone_folder "$main/$pkg/node_modules" "$here/$pkg/node_modules"; rc=$?
     case "$rc" in
-      1) note "no node_modules in $main/$pkg to clone; install there once"; outcome=partial ;;
+      1) note "no node_modules in $main/$pkg to clone; install there once" ;;
       2) note "could not clone node_modules for $pkg"; outcome=partial ;;
     esac
     clone_folder "$main/$pkg/.next/cache" "$here/$pkg/.next/cache"

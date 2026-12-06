@@ -172,6 +172,30 @@ printf '#!/usr/bin/env bash\necho newest-version-ran\n' > "$P/0.10.0/scripts/git
 commit_file "$R" notes.txt
 check "plugin update: the newest version runs" "newest-version-ran" "$OUT"
 
+# 3b. The log holds failures only.
+repo
+bash "$HOOKS" install "$R" >/dev/null 2>&1
+rm -f "$LOG"
+git -C "$R" worktree add -q "$ROOT/r$N/wt" -b wt >/dev/null 2>&1
+exists "log: a full clone made the worktree" "$ROOT/r$N/wt/node_modules/x/f"
+absent "log: a full clone writes nothing" "$LOG"
+
+repo
+bash "$HOOKS" install "$R" >/dev/null 2>&1
+rm -rf "$R/node_modules" "$R/dashboard/node_modules" "$R/.next" "$R/dashboard/.next"
+rm -f "$LOG"
+git -C "$R" worktree add -q "$ROOT/r$N/wt" -b wt >/dev/null 2>&1
+absent "log: a fresh repo with no node_modules writes nothing" "$LOG"
+
+repo
+bash "$HOOKS" install "$R" >/dev/null 2>&1
+chmod 000 "$R/node_modules/x/f"
+rm -f "$LOG"
+git -C "$R" worktree add -q "$ROOT/r$N/wt" -b wt >/dev/null 2>&1
+chmod 644 "$R/node_modules/x/f"
+check "log: a clone that could not be copied is logged" "partial" "$(cat "$LOG" 2>/dev/null)"
+is "log: that is one line" "1" "$(wc -l < "$LOG" 2>/dev/null | tr -d ' ')"
+
 # 4. Checks after a commit.
 repo
 scripts '{"typecheck":"echo TYPE-BAD; exit 1","lint":"echo LINT-BAD; exit 1"}'
@@ -186,7 +210,9 @@ check "log: the outcome is there" "failed" "$(cat "$LOG" 2>/dev/null)"
 refute "log: never the check's output" "BAD" "$(cat "$LOG" 2>/dev/null)"
 
 scripts '{"typecheck":"echo all fine","lint":"echo all fine"}'
+rm -f "$LOG"
 commit_file "$R" src/a.js
+absent "passing check: writes nothing to the log" "$LOG"
 refute "passing check: prints nothing" "all fine" "$OUT"
 
 scripts '{"lint":"i=0; while [ $i -lt 100 ]; do echo line-$i; i=$((i+1)); done; exit 1"}'
