@@ -7,8 +7,9 @@
 #
 # It reads the ON-DISK .claude/settings.json (what Claude Code actually loads,
 # not git HEAD) and either reports its state or, with --apply, merges
-# "executor@engineer-of-wealth": true into the top-level enabledPlugins object
-# without clobbering any other plugin or setting. It never commits — the skill
+# "executor@sebwilgosz": true into the top-level enabledPlugins object
+# without clobbering any other plugin or setting (an old "executor@engineer-of-wealth"
+# key is kept beside it, for teammates not yet moved over; only the new key counts). It never commits — the skill
 # tells the user and asks. EOW_HOME overrides ~/.engineer-of-wealth.
 #
 # Output is tagged lines the init skill reads; the exit code is always 0 (a
@@ -23,7 +24,7 @@
 #   STOP: <one-line reason>            — could not act; see the log
 set -u
 
-KEY="executor@engineer-of-wealth"
+KEY="executor@sebwilgosz"
 APPLY=0
 [ "${1:-}" = "--apply" ] && APPLY=1
 

@@ -51,7 +51,7 @@ Run `bash <plugin root>/scripts/init-plugin-enable.sh` once — the deterministi
   ```
   Executor is enabled per repository, not globally, so it stays out of your
   non-build trees and present in this one. The enable goes in this repo's
-  committed .claude/settings.json ("executor@engineer-of-wealth": true under
+  committed .claude/settings.json ("executor@sebwilgosz": true under
   enabledPlugins); any other plugins and settings there are kept.
 
   Add it now?

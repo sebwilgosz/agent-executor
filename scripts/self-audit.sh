@@ -42,7 +42,7 @@ finish() {
 }
 trap finish EXIT
 
-REINSTALL="reinstall: /plugin install executor@engineer-of-wealth"
+REINSTALL="reinstall: /plugin install executor@sebwilgosz"
 ROOT="${ROOT:-$(cd -P "$(dirname "$0")/.." && pwd)}"
 SK="$ROOT/skills"
 EOW="${EOW_HOME:-$HOME/.engineer-of-wealth}"

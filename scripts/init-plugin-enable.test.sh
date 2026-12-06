@@ -15,7 +15,7 @@ set -u
 
 SELF_DIR=$(cd -P "$(dirname "$0")" && pwd)
 SCRIPT="$SELF_DIR/init-plugin-enable.sh"
-KEY="executor@engineer-of-wealth"
+KEY="executor@sebwilgosz"
 
 PASS=0; FAIL=0
 ok()  { PASS=$((PASS+1)); printf '  ok   %s\n' "$1"; }
@@ -114,6 +114,15 @@ check "detect: invalid JSON is flagged" "STATE: invalid-json" "$(run "$W")"
 run "$W" --apply >/dev/null
 [ "$bad_before" = "$(cat "$(settings "$W")")" ] && ok "apply: invalid JSON is not clobbered" \
   || bad "apply: invalid JSON is not clobbered" "the broken file was overwritten"
+
+# 9. A legacy-only file is not enabled under the new name: apply adds the new key and keeps the old one.
+W=$(new_repo); mkdir -p "$W/.claude"
+printf '{"enabledPlugins":{"executor@engineer-of-wealth":true}}\n' > "$(settings "$W")"
+check "detect: legacy-only key → missing-key" "STATE: missing-key" "$(run "$W")"
+run "$W" --apply >/dev/null
+jq -e --arg k "$KEY" '.enabledPlugins[$k]==true and .enabledPlugins["executor@engineer-of-wealth"]==true' "$(settings "$W")" >/dev/null 2>&1 \
+  && ok "apply: legacy-only gets the new key beside the old" \
+  || bad "apply: legacy-only gets the new key beside the old" "$(cat "$(settings "$W")")"
 
 echo
 printf 'init-plugin-enable.sh: %d passed, %d failed\n' "$PASS" "$FAIL"
