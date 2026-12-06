@@ -1,4 +1,4 @@
-<!-- shared-setup v1 — identical in every Engineer of Wealth plugin. Change it in all of them at once. -->
+<!-- shared-setup v2 — identical in every Engineer of Wealth plugin. Change it in all of them at once. -->
 # Shared setup: what every Engineer of Wealth plugin knows about you
 
 Every plugin from the `sebwilgosz` marketplace (formerly `engineer-of-wealth`) needs the same few facts: who you are, what you sell, who you write for, and whether your notes are plain Markdown or Obsidian. They live once, in `~/.engineer-of-wealth/`, so the second plugin you install asks only its own questions.
