@@ -34,7 +34,7 @@ SCRIPTS
   ▸ scripts/plans-migrate.sh [--dry-run] [<root>] — migrates legacy .executor/
 
 Type what you want after /executor:help and it routes.
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
 Below the block, print what `bash ${CLAUDE_PLUGIN_ROOT}/scripts/plan-path.sh --summary` prints: the plans folder and where it comes from, this repo's folder and its live plans.
