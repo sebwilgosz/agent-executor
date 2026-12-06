@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.2 — 2026-12-06
+
+`git-hooks.log` holds failures only, as the plugin logs contract says, so the CTO crew page no longer reads a busy Executor as broken.
+
+- `scripts/git-hooks.sh`: `log()` skips the `cloned` and `passed` outcomes; `failed`, `stopped`, `not-started` and `partial` are still written.
+- A fresh repo with no `node_modules` in the main checkout to clone is not a failure and logs nothing; only a clone that exists but could not be copied logs `partial`.
+- `scripts/git-hooks.test.sh` covers a pass, a full clone and a fresh repo (nothing written) and a failed check and an uncopyable clone (one line each).
+
 ## 0.15.1 — 2026-12-06
 
 The plugin marketplace is renamed from `engineer-of-wealth` to `sebwilgosz`, so installs read `executor@sebwilgosz`. Existing `@engineer-of-wealth` installs keep working during the transition.
