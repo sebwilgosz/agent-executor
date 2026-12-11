@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.3 — 2026-12-11
+
+`/executor:help` fits every line in 72 characters, one line per command, so it no longer wraps in a narrow terminal. The self-audit holds help lines to 72 characters, down from 80.
+
 ## 0.15.2 — 2026-12-06
 
 `git-hooks.log` holds failures only, as the plugin logs contract says, so the CTO crew page no longer reads a busy Executor as broken.
