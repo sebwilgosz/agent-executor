@@ -127,7 +127,7 @@ help_line_issues() {
     case "$line" in
       *"▸"*)
         n=$(printf '%s' "$line" | LC_ALL=C tr -d '\200-\277' | wc -c | tr -d ' ')
-        [ "$n" -le 80 ] || printf 'long: %s\n' "$line"
+        [ "$n" -le 72 ] || printf 'long: %s\n' "$line"
         ;;
       [\ ]*[!\ ]*) printf 'cont: %s\n' "$line" ;;
     esac
@@ -137,11 +137,11 @@ help_issues=$(awk '/^## HELP$/{h=1} h&&/^```$/{f++; next} f==1' "$door" | help_l
 while IFS= read -r issue; do
   [ -n "$issue" ] || continue
   case "$issue" in
-    long:*) err "integrity: skills/help/SKILL.md help line over 80 characters:${issue#long:} → shorten it, move details to the skill's own text" ;;
+    long:*) err "integrity: skills/help/SKILL.md help line over 72 characters:${issue#long:} → shorten it, move details to the skill's own text" ;;
     cont:*) err "integrity: skills/help/SKILL.md has a continuation line with no ▸:${issue#cont:} → one line per command" ;;
   esac
 done <<< "$help_issues"
-[ "$e" = "$ERRS" ] && ok "integrity: every help line fits on one line of at most 80 characters"
+[ "$e" = "$ERRS" ] && ok "integrity: every help line fits on one line of at most 72 characters"
 
 # -- the hooks: without them no PR is reviewed or assigned on its own.
 e=$ERRS
